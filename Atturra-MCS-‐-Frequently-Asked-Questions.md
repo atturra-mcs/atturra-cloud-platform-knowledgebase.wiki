@@ -47,3 +47,10 @@
 - How do you ensure optimal performance of the Boomi Managed Cloud Service?
 - Are there any performance tuning options available?
 - What metrics do you use to measure performance, and how are they reported to clients?
+
+## Cloudflare Integration Questions
+- How does Cloudflare enhance the security and performance of the Boomi Managed Cloud Service?
+- What are the specific benefits of routing traffic through Cloudflare in the updated architecture?
+- How does Cloudflare integration affect data privacy and compliance considerations?
+- Can Cloudflare be configured to provide additional DDoS protection for the Boomi Managed Cloud Service?
+- How does Cloudflare interact with the Azure Kubernetes Cluster and other Azure networking components in the updated architecture?
