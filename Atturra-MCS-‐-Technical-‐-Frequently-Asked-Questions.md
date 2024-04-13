@@ -1,54 +1,54 @@
 ## Technical Questions
 
 **Networking Configuration:**
-   - How is network traffic routed within the Azure Kubernetes Cluster?
-   - Can you provide details on the network architecture, including subnetting and IP addressing?
-   - Are there any network security groups or access control lists configured for the Azure resources?
+- How is network traffic routed within the Azure Kubernetes Cluster?
+- Can you provide details on the network architecture, including subnetting and IP addressing?
+- Are there any network security groups or access control lists configured for the Azure resources?
 
 **Load Balancing and Traffic Management:**
-   - What load balancing mechanisms are used within the Azure Kubernetes Cluster?
-   - How is traffic distributed among the pods or nodes in the cluster?
-   - Are there any considerations for scaling the load balancers based on traffic patterns?
+- What load balancing mechanisms are used within the Azure Kubernetes Cluster?
+- How is traffic distributed among the pods or nodes in the cluster?
+- Are there any considerations for scaling the load balancers based on traffic patterns?
 
 **Containerization and Orchestration:**
-   - Can you explain how Docker containers are utilized within the Boomi Managed Cloud Service?
-   - What container orchestration platform is used, and why was it chosen?
-   - Are there any considerations for managing container lifecycle, scaling, and resource allocation?
+- Can you explain how Docker containers are utilized within the Boomi Managed Cloud Service?
+- What container orchestration platform is used, and why was it chosen?
+- Are there any considerations for managing container lifecycle, scaling, and resource allocation?
 
 **Storage and Data Management:**
-   - What storage solutions are used for persistent data within the Azure environment?
-   - How is data replicated and backed up to ensure durability and availability?
-   - Are there any data encryption mechanisms in place for data at rest and in transit?
+- What storage solutions are used for persistent data within the Azure environment?
+- How is data replicated and backed up to ensure durability and availability?
+- Are there any data encryption mechanisms in place for data at rest and in transit?
 
 **Monitoring and Logging:**
-   - What tools and technologies are used for monitoring the health and performance of the Azure Kubernetes Cluster?
-   - How are logs collected, aggregated, and analyzed for troubleshooting and auditing purposes?
-   - Are there any automated alerting systems configured to notify of performance issues or anomalies?
+- What tools and technologies are used for monitoring the health and performance of the Azure Kubernetes Cluster?
+- How are logs collected, aggregated, and analyzed for troubleshooting and auditing purposes?
+- Are there any automated alerting systems configured to notify of performance issues or anomalies?
 
 **Deployment and Continuous Integration/Continuous Deployment (CI/CD):**
-   - Can you describe the deployment process for applications and services within the Azure Kubernetes Cluster?
-   - How is CI/CD implemented, and what tools are used for version control, build automation, and deployment pipelines?
-   - Are there any best practices or guidelines for deploying and managing applications in the Kubernetes environment?
+- Can you describe the deployment process for applications and services within the Azure Kubernetes Cluster?
+- How is CI/CD implemented, and what tools are used for version control, build automation, and deployment pipelines?
+- Are there any best practices or guidelines for deploying and managing applications in the Kubernetes environment?
 
 **Security and Compliance:**
-   - What security measures are in place to protect the Azure Kubernetes Cluster from unauthorized access and attacks?
-   - How are security patches and updates applied to the underlying infrastructure and containerized applications?
-   - Does the deployment adhere to any industry-specific compliance standards or regulations, such as HIPAA or GDPR?
+- What security measures are in place to protect the Azure Kubernetes Cluster from unauthorized access and attacks?
+- How are security patches and updates applied to the underlying infrastructure and containerized applications?
+- Does the deployment adhere to any industry-specific compliance standards or regulations, such as HIPAA or GDPR?
 
 **High Availability and Disaster Recovery:**
-   - What strategies are employed to ensure high availability and fault tolerance within the Azure Kubernetes Cluster?
-   - Is there a disaster recovery plan in place, and how is data replication and failover managed across different regions or availability zones?
-   - Are there any automated failover mechanisms or manual failover procedures in case of infrastructure failures?
+- What strategies are employed to ensure high availability and fault tolerance within the Azure Kubernetes Cluster?
+- Is there a disaster recovery plan in place, and how is data replication and failover managed across different regions or availability zones?
+- Are there any automated failover mechanisms or manual failover procedures in case of infrastructure failures?
 
 **Performance Optimization and Tuning:**
-   - How are resources allocated and managed to optimize performance and minimize resource contention within the Azure Kubernetes Cluster?
-   - Are there any performance tuning parameters or configuration options that can be adjusted to improve application performance?
-   - What monitoring metrics are used to identify performance bottlenecks and optimize resource utilization?
+- How are resources allocated and managed to optimize performance and minimize resource contention within the Azure Kubernetes Cluster?
+- Are there any performance tuning parameters or configuration options that can be adjusted to improve application performance?
+- What monitoring metrics are used to identify performance bottlenecks and optimize resource utilization?
 
 **Integration and Interoperability:**
-    - How does the Boomi Managed Cloud Service integrate with other Azure services and third-party applications?
-    - Are there any API endpoints or SDKs available for custom integrations or automation workflows?
-    - What considerations should be taken into account when integrating with external systems or legacy applications?
+- How does the Boomi Managed Cloud Service integrate with other Azure services and third-party applications?
+- Are there any API endpoints or SDKs available for custom integrations or automation workflows?
+- What considerations should be taken into account when integrating with external systems or legacy applications?
 
 **Authentication and Authorization:**
 - How are users authenticated and authorized to access resources within the Azure Kubernetes Cluster?
