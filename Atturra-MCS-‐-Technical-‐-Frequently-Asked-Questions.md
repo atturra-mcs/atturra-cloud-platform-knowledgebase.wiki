@@ -49,3 +49,30 @@
     - How does the Boomi Managed Cloud Service integrate with other Azure services and third-party applications?
     - Are there any API endpoints or SDKs available for custom integrations or automation workflows?
     - What considerations should be taken into account when integrating with external systems or legacy applications?
+
+## Additional Technical Questions
+
+**Authentication and Authorization:**
+- How are users authenticated and authorized to access resources within the Azure Kubernetes Cluster?
+- Are there any role-based access control (RBAC) policies implemented for granular permissions management?
+- Can authentication be integrated with existing identity providers or directory services?
+
+**Resource Allocation and Utilization:**
+- How are compute, memory, and storage resources allocated to pods or containers within the Azure Kubernetes Cluster?
+- Are there any tools or mechanisms for monitoring resource utilization and optimizing resource allocation?
+- What scaling strategies are employed to dynamically adjust resource allocation based on workload demands?
+
+**Service Discovery and DNS Management:**
+- How is service discovery handled within the Azure Kubernetes Cluster, especially for microservices-based architectures?
+- Are there any considerations for DNS management and resolution for internal and external services?
+- What mechanisms are in place to ensure service availability and reliability in a dynamic and distributed environment?
+
+**Backup and Restore Procedures:**
+- What procedures are in place for backing up and restoring data within the Azure Kubernetes Cluster?
+- Are there any automated backup solutions or tools integrated with the Kubernetes ecosystem?
+- How are backup schedules, retention policies, and recovery processes managed for different types of data and applications?
+
+**Container Security and Vulnerability Management:**
+- How are Docker containers hardened and secured against potential vulnerabilities and exploits?
+- Are there any container scanning tools or vulnerability management solutions integrated into the CI/CD pipeline?
+- What measures are taken to ensure the integrity and authenticity of container images used in production environments?
