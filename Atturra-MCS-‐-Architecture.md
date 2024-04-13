@@ -1,0 +1,1 @@
+![Atturra MCS - High Level Architecture](https://github.com/atturra-mcs/atturra-mcs-knowledgebase/blob/main/Atturra_MCS_v2.png)
