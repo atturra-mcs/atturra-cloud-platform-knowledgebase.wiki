@@ -41,7 +41,7 @@ This is an Atturra managed service therefore, the tenancy for the service is Att
 
 Clients may choose from any Azure region in the following list:
 
-- Australia - Southeast
+- Australia - East
 - United Kingdoms – South
 - United Kingdoms – West
 - United States – West
