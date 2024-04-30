@@ -1,4 +1,4 @@
-Looking for [Frequently Asked Questions](https://github.com/atturra-mcs/atturra-mcs-knowledgebase/wiki/Atturra-MCS-%E2%80%90-Frequently-Asked-Questions)?
+Looking for our [Frequently Asked Questions](https://github.com/atturra-mcs/atturra-mcs-knowledgebase/wiki/Atturra-MCS-%E2%80%90-Frequently-Asked-Questions)?
 
 # Why Atturra?
 ## Integration Experts
