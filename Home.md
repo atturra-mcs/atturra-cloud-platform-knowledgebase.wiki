@@ -25,16 +25,3 @@ Atturra's Boomi MCS is an end-to-end cloud-hosted offering in a ready-built, sec
 
 > # Easy to Purchase
 > The offering is sold on a single contract, ensuring easy approvals, purchasing, and onboarding. We can also manage your Boomi subscription and renewals.
-
-# Why Atturra?
-### Integration Experts
-One of the largest Integration and Automation teams with 170+ integration experts
-
-### Strong Boomi Partnership
-10+ years of Boomi Partnership with multiple awards and recognitions
-
-### Onshore Team
-100% Australia-owned and ASX-listed with all staff onshore
-
-### Technology Consulting at Scale
-One-stop IT Services organisation with advisory and technology solutions for enterprise data and platforms
