@@ -1,6 +1,6 @@
 # Introduction
 
-Atturra MCS (Managed Cloud Service) is Atturra’s fully managed cloud iPaaS runtime platform powered by Boomi. The Boomi product can be broadly separated into two components, the design time component which is hosted on platform.boomi.com (Boomi Cloud) and the runtime component (execute) which will be hosted on Atturra’s MCS. Neither the design time nor the run time persist any client functional data i.e. no data at rest and all data in transit is fully encrypted.
+Atturra's Cloud Platform for Boomi is Atturra’s fully managed cloud iPaaS runtime platform powered by Boomi. The Boomi product can be broadly separated into two components, the design time component which is hosted on platform.boomi.com (Boomi Cloud) and the runtime component (execute) which will be hosted on Atturra's Cloud Platform for Boomi. Neither the design time nor the run time persist any client functional data i.e. no data at rest and all data in transit is fully encrypted.
 
 Atturra’s fully managed cloud platform is intended to host clients iPaaS runtime engine and will be under Atturra’s tenancy (management group). Client hosting currently follows each client having their own subscriptions.
 
@@ -14,20 +14,20 @@ A background on Azure Structures:
 >Resource Group: A resource group is a container that holds related resources for an Azure solution. The resource group can include all the resources for the solution, or only those resources that you want to manage as a group.
 
  
-**Atturra MCS is currently structured as below:**
+**Atturra's Cloud Platform for Boomi is currently structured as below:**
 
 Subscription Based: Subscription(s) shall be created for each client and all resource groups for that client shall be under those subscriptions. This ensures that from a compute, scalability, identity, security and processing perspective, no client has an impact on any other client. This is also particularly suitable for clients who run processing for themselves and are not providers for their clients. 
 
  
-# MCS Overview and Architecture
+# Atturra's Cloud Platform for Boomi Overview and Architecture
 
-[Atturra MCS Architecture](https://github.com/atturra-mcs/atturra-mcs-knowledgebase/wiki/Architecture)
+[Atturra's Cloud Platform for Boomi Architecture](https://github.com/atturra-mcs/atturra-cloud-platform-knowledgebase/wiki/Architecture)
 
 ## Specifications
 
 ### What are the specifications of the hosted service?**
 
-MCS Customers are typically provided with one (or more if required) non-production and one Production environment on separate subscription with all the necessary infrastructure for each, including network, load balancers, compute, storage.
+Atturra's Cloud Platform for Boomi Customers are typically provided with one (or more if required) non-production and one Production environment on separate subscription with all the necessary infrastructure for each, including network, load balancers, compute, storage.
 
 ### Is the Boomi runtime setup in an isolated tenancy?
 
@@ -66,18 +66,18 @@ A checklist will be completed at the start of the engagement to ensure initial c
 
 ## Time zone
 
-### What time zone is configured on the MCS server clocks?
+### What time zone is configured on the Atturra's Cloud Platform for Boomi server clocks?
 
 Server clocks by default are set to UTC as a standard. Users are encouraged to implement best practice design by converting time zones within their Boomi settings. 
 
-Atturra MCS can change the time zone setting on a customer's Boomi instance upon request. 
+Atturra's Cloud Platform for Boomi can change the time zone setting on a customer's Boomi instance upon request. 
 
 ## High Availability
 
-### Are MCS deployments Highly Available (HA)?
+### Are Atturra's Cloud Platform for Boomi deployments Highly Available (HA)?
 
 High Availability refers to the service being distributed across multiple physical infrastructure components so that no single point of failure may cause an outage of the overall service.  
-High Availability is therefore dependent on the underlying architecture of the service, which can differ within MCS depending on which platform, offering, etc. is being proposed.  
+High Availability is therefore dependent on the underlying architecture of the service, which can differ within Atturra's Cloud Platform for Boomi depending on which platform, offering, etc. is being proposed.  
 
 > Atom only environments cannot utilise High Availability at the execution level. 
 >
@@ -87,11 +87,11 @@ All other non-Boomi infrastructure is provided with high availability enabled wh
 
 ## SLA (Service Level Agreement)
 
-### What is the Availability SLA (Service Level Agreement) for MCS?
+### What is the Availability SLA (Service Level Agreement) for Atturra's Cloud Platform for Boomi?
 
 Notes:
-MCS only provides an availability SLA for production deployments.  
-For non-production (test) deployments, the MCS team works on a best-effort basis.
+Atturra's Cloud Platform for Boomi only provides an availability SLA for production deployments.  
+For non-production (test) deployments, the Atturra's Cloud Platform for Boomi team works on a best-effort basis.
 
 Mutually agreed maintenance windows are defined with the customer.  
 These are also excluded from the service availability calculation.
@@ -100,15 +100,15 @@ These are also excluded from the service availability calculation.
 
 ## Operating System 
 
-### Which Operating System (OS) are used by MCS? 
+### Which Operating System (OS) are used by Atturra's Cloud Platform for Boomi? 
 
-The primary Operating System in use today across MCS virtual machines is Ubuntu. 
+The primary Operating System in use today across Atturra's Cloud Platform for Boomi virtual machines is Ubuntu. 
 
 ## Penetration Testing 
 
-### Are MCS environments Penetration Tested? 
+### Are Atturra's Cloud Platform for Boomi environments Penetration Tested? 
 
-No, MCS does not perform any penetration testing on customer environments.  
+No, Atturra's Cloud Platform for Boomi does not perform any penetration testing on customer environments.  
 [Microsoft Cloud Penetration Testing Rules of Engagement ](https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement)
 
 ## Libraries 
@@ -126,13 +126,13 @@ Installing custom libraries is now a self-service feature, which customers can d
 
 ## Denial of Service 
 
-### How does the MCS team mitigate against DDoS attacks? 
+### How does the Atturra's Cloud Platform for Boomi team mitigate against DDoS attacks? 
 
-MCS Clouds hosted in Microsoft Azure are protected by Azure DDoS Protection.  
+Atturra's Cloud Platform for Boomi Clouds hosted in Microsoft Azure are protected by Azure DDoS Protection.  
 
-### What are the options for throttling web service requests against the MCS? 
+### What are the options for throttling web service requests against the Atturra's Cloud Platform for Boomi? 
 
-Customers are encouraged to use Boomi’s API Management features to enable request limiting. Atturra MCS does not have a limit to the number of incoming requests outside its DDoS protection. 
+Customers are encouraged to use Boomi’s API Management features to enable request limiting. Atturra's Cloud Platform for Boomi does not have a limit to the number of incoming requests outside its DDoS protection. 
 
 ### Are allow-lists available to limit the incoming request sources? 
 
@@ -146,11 +146,11 @@ All communication between customer and Boomi, and between Boomi, is encrypted in
 
 There are several scenarios at play, let us consider each one individually: 
 
-> Metadata/data transfers from MCS to the AtomSphere platform
+> Metadata/data transfers from Atturra's Cloud Platform for Boomi to the AtomSphere platform
 
 Yes, data is always encrypted using TLS 
 
-> Data transfers between MCS and customer endpoints (SaaS, on-prem, etc.):  
+> Data transfers between Atturra's Cloud Platform for Boomi and customer endpoints (SaaS, on-prem, etc.):  
 
 The customer is responsible for ensuring all communications to customer endpoints include encryption.  
 Boomi strongly suggest that all data flows are secured via either: 
@@ -162,15 +162,15 @@ Boomi strongly suggest that all data flows are secured via either:
 
 For example: although a plain FTP connection can be configured in Boomi, it should be secured via an IPSec VPN tunnel  
 
-***Atturra MCS does not accept responsibility to ensure that the data flows to/from customer endpoints are secured.***
+***Atturra's Cloud Platform for Boomi does not accept responsibility to ensure that the data flows to/from customer endpoints are secured.***
 
-### Do MCS deployments encrypt data at rest? 
+### Do Atturra's Cloud Platform for Boomi deployments encrypt data at rest? 
 
 Yes, and it is configured by default with AES 256 encryption. 
 
 ### Web Access/Application Firewall (WAF) 
 
-Atturra MCS utilizes Web Application Firewalls (WAF) on all inbound HTTPS connections from the public internet.  
+Atturra's Cloud Platform for Boomi utilizes Web Application Firewalls (WAF) on all inbound HTTPS connections from the public internet.  
 
 Outbound internet traffic is filtered through an Azure Firewall. 
 
@@ -182,7 +182,7 @@ Boomi provides various authentication capabilities including Basic Authenticatio
 
 The choice of authentication depends on the specific requirements and may require an external IdP (Identity Provider) 
 
-Atturra MCS does not provide any additional authentication measures beyond Boomi’s provided capabilities. 
+Atturra's Cloud Platform for Boomi does not provide any additional authentication measures beyond Boomi’s provided capabilities. 
 
 ### What security controls are in place around access to the environment? 
 
@@ -196,16 +196,16 @@ The Atturra Managed Services team is provided with a dashboard to monitor the in
 
 Disaster Recovery refers to the ability to failover service operations from a primary geographic location (region) to a secondary geographic location (region) in the event of a catastrophic failure. Catastrophic events, such as an overall outage of all datacentres within a region, are extremely rare in our current era.  
 
-As such, MCS can provide an active/passive DR capability as an optional add-on, solely for customers that consider DR as a must-have functionality. Atturra can work with clients to assist them reach a decision on DR. 
+As such, Atturra's Cloud Platform for Boomi can provide an active/passive DR capability as an optional add-on, solely for customers that consider DR as a must-have functionality. Atturra can work with clients to assist them reach a decision on DR. 
 
-### What is the Recovery Point Objective (RPO) for MCS? 
+### What is the Recovery Point Objective (RPO) for Atturra's Cloud Platform for Boomi? 
 
 The RPO varies depending on the service (e.g. Runtime vs API Gateway): 
 
 - Production Integration Runtime: 4h (contractual commitment). Note: the solution leverages near-real time replication so actual RPO can usually be expected to be <5min. 
 - Production API Gateway: 24h 
 
-### What is the Recovery Time Objective (RTO) for MCS? 
+### What is the Recovery Time Objective (RTO) for Atturra's Cloud Platform for Boomi? 
 
 If Disaster Recovery is in scope (optional add-on), the RTO is 6h for any given production deployment.  
 
@@ -221,7 +221,7 @@ If Process Reporting and execution history is required customers may request for
 
 ### What is used to set up Peering or VPN? 
 
-For setting up Peering, MCS will use Azure’s IPSec v2 VPN to establish connectivity to your account.  
+For setting up Peering, Atturra's Cloud Platform for Boomi will use Azure’s IPSec v2 VPN to establish connectivity to your account.  
 
 The team will engage with you on configuration details and to coordinate the connection. 
 
@@ -229,11 +229,11 @@ Customers will be asked to provide CIDR ranges of on-premises resources (e.g. 19
 
 ### Are changes to VPN configuration included within the support agreement? 
 
-Any VPN Configuration changes will be included in the MCS support service however, this may result in additional subscription charges if greater bandwidth and/or additional services are required. 
+Any VPN Configuration changes will be included in the Atturra's Cloud Platform for Boomi support service however, this may result in additional subscription charges if greater bandwidth and/or additional services are required. 
 
-### Why does MCS provide you with a /23 CIDR block of IP addresses for the cloud nodes and optionally a second /23 CIDR block of addresses reserved for the secondary/DR nodes? 
+### Why does Atturra's Cloud Platform for Boomi provide you with a /23 CIDR block of IP addresses for the cloud nodes and optionally a second /23 CIDR block of addresses reserved for the secondary/DR nodes? 
 
-Atturra MCS routing requires that each subscription has its own range of IP addresses. These ranges are provided to ensure that there are no conflicting resources between Atturra MCS and a customer's local infrastructure. 
+Atturra's Cloud Platform for Boomi routing requires that each subscription has its own range of IP addresses. These ranges are provided to ensure that there are no conflicting resources between Atturra's Cloud Platform for Boomi and a customer's local infrastructure. 
 
 ### What controls are in place around the VPN connectivity and potential ingress to the customer network? 
 
@@ -259,13 +259,13 @@ Where
 
 e.g. https://yourcompany.prod.au01.atturra-api.com 
 
-Due to Azure Front Doors implementation, using a custom domain requires a specific sub-domain on the customers domain. Atturra MCS will provide a TXT record which must be added to the customers domain registrar. Atturra MCS will then utilise LetsEncrypt to ensure this URL has SSL/TLS enabled. 
+Due to Azure Front Doors implementation, using a custom domain requires a specific sub-domain on the customers domain. Atturra's Cloud Platform for Boomi will provide a TXT record which must be added to the customers domain registrar. Atturra's Cloud Platform for Boomi will then utilise LetsEncrypt to ensure this URL has SSL/TLS enabled. 
 
 # Support 
 
 ### What level of support is included? 
 
-The MCS will be supported by Atturra’s support team with a target uptime of 99.9%.  
+Atturra's Cloud Platform for Boomi will be supported by Atturra’s support team with a target uptime of 99.9%.  
 
 ### Are there any requirements around outage windows for server restarts and patching?  
 
@@ -277,9 +277,9 @@ Vulnerability patching will be fully managed by Atturra in relation to all compo
 
 # Monitoring 
 
-### Is there any proactive monitoring of the MCS platform in place where Boomi would take corrective action if they saw a performance degradation?  
+### Is there any proactive monitoring of Atturra's Cloud Platform for Boomi platform in place where Boomi would take corrective action if they saw a performance degradation?  
 
-MCS actively monitor the infrastructure along with a set of Alerts that will directly message the support team.  
+Atturra's Cloud Platform for Boomi actively monitors the infrastructure along with a set of Alerts that will directly message the support team.  
 
 Once alerted the support team will resolve without customer engagement.  
 
