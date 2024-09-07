@@ -16,4 +16,4 @@
 - Updates applied on the nearest business day in case of holidays or weekends.
 - Where a new version is not required deployments may be skipped.
 
-See [Changelog](https://github.com/atturra-mcs/atturra-mcs-knowledgebase/blob/main/CHANGELOG.md) for release information.
+See [ACP-Changelog](https://github.com/boomi-advanced-cloud-platform/cloud-platform/blob/main/ACP-CHANGELOG.md) or [ACP-Gateway-Changelog](https://github.com/boomi-advanced-cloud-platform/cloud-platform/blob/main/ACP-GATEWAY-CHANGELOG.md) for release information.
