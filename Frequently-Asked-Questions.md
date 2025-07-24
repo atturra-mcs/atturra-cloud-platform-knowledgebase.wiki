@@ -1,306 +1,263 @@
-# Introduction
+# Atturra's Cloud Platform for Boomi FAQ
 
-Atturra's Cloud Platform for Boomi is Atturra’s fully managed cloud iPaaS runtime platform powered by Boomi. The Boomi product can be broadly separated into two components, the design time component which is hosted on platform.boomi.com (Boomi Cloud) and the runtime component (execute) which will be hosted on Atturra's Cloud Platform for Boomi. Neither the design time nor the run time persist any client functional data i.e. no data at rest and all data in transit is fully encrypted.
+## 🚀 Introduction
 
-Atturra’s fully managed cloud platform is intended to host clients iPaaS runtime engine and will be under Atturra’s tenancy (management group). Client hosting currently follows each client having their own subscriptions.
+**Atturra's Cloud Platform for Boomi** is a fully managed cloud iPaaS runtime platform powered by Boomi. It is divided into two components:
+- **Design Time**: Hosted on platform.boomi.com (Boomi Cloud).
+- **Runtime**: Hosted on Atturra's Cloud Platform for Boomi.
 
-A background on Azure Structures: 
-> The Azure structures around subscriptions, licensing, account, and tenants forms a hierarchy. Top of this hierarchy is the organisation (or the enterprise account). The organization represents a business entity that is using Microsoft cloud offerings, typically identified by one or more public Domain Name System (DNS) domain names, such as atturra.com. The organization is a container for subscriptions.
->
-> Subscriptions are next in the hierarchy. It is an agreement with Microsoft to use one or more Microsoft cloud platforms or services, for which charges accrue based on either a per-user license fee or on cloud-based resource consumption.
->
->User account for all of Microsoft's cloud offerings are stored in a Microsoft Entra tenant, which contains user accounts and groups.
->
->Resource Group: A resource group is a container that holds related resources for an Azure solution. The resource group can include all the resources for the solution, or only those resources that you want to manage as a group.
+**Atturra's Cloud Platform for Boomi is structured as:**
+- **Subscription-Based**: Each client gets their own subscription and associated resources.
 
- 
-**Atturra's Cloud Platform for Boomi is currently structured as below:**
+---
 
-Subscription Based: Subscription(s) shall be created for each client and all resource groups for that client shall be under those subscriptions. This ensures that from a compute, scalability, identity, security and processing perspective, no client has an impact on any other client. This is also particularly suitable for clients who run processing for themselves and are not providers for their clients. 
+## 🏗️ Platform Overview and Architecture
 
- 
-# Atturra's Cloud Platform for Boomi Overview and Architecture
+- [Atturra's Cloud Platform for Boomi Architecture](https://github.com/atturra-mcs/acp-v2/wiki/Architecture)
 
-[Atturra's Cloud Platform for Boomi Architecture](https://github.com/atturra-mcs/atturra-cloud-platform-knowledgebase/wiki/Architecture)
+### 📋 Specifications
 
-## Specifications
+#### What are the specifications of the hosted service?
+Customers are typically provided with one (or more) non-production and one production environment with necessary infrastructure, including:
+- Network, load balancers, compute, and storage.
 
-### What are the specifications of the hosted service?**
+#### Is the Boomi runtime setup in an isolated tenancy?
+Yes, the service is managed by Atturra, and customers are given their own subscriptions for security and capacity purposes.
 
-Atturra's Cloud Platform for Boomi Customers are typically provided with one (or more if required) non-production and one Production environment on separate subscription with all the necessary infrastructure for each, including network, load balancers, compute, storage.
+---
 
-### Is the Boomi runtime setup in an isolated tenancy?
+## ⚙️ Platform Operations
 
-This is an Atturra managed service therefore, the tenancy for the service is Atturra. As customers are subscribed to this service, they are provided their own subscription that segregates them from other customers for security and capacity purposes.
+### 📍 Location
 
-# Platform Operations
+#### Where does my Boomi instance live?  
+Clients can choose from various Azure regions, with the default being the **Australia East (Sydney)** Data Centre.
 
-## Location
+### 🌍 Environments
 
-### Where does my Boomi instance live? or What DC is Boomi in?
+#### How many environments will there be?  
+Atturra recommends at least one **Non-Production** and one **Production** environment.
 
-Clients may choose from any Azure region in the following list:
+### 🛠️ Environment Sizing
 
-- Australia - East
-- United Kingdoms – South
-- United Kingdoms – West
-- United States – West
-- United States – Central
-- United States – East
-- Southeast Asia
-- East Asia
+#### What is involved in right-sizing the environment?  
+A checklist is used to ensure the initial capacity is suitable, and the solution scales horizontally as needed.
 
-The default region is Atturra’s secure Azure Environment in the **Australia East** (Sydney) Data Centre.
+### ⏰ Time Zone
 
-## Environments
+#### What time zone is configured on the Atturra's Cloud Platform for Boomi server clocks?  
+Server clocks are set to UTC by default. Customers can request a change to their time zone setting.
 
-### How many environments will there be?
+### 🔄 High Availability
 
-Atturra encourage customers at a minimum to establish a Non-Production and Production environment. However, we can assist with an environment structure to suit your organization. 
+#### Are Atturra's Cloud Platform for Boomi deployments Highly Available (HA)?  
+Yes, HA is supported for **Molecule environments** with a minimum of two nodes. **Atom-only environments** do not support HA.
 
-## Environment Sizing
+#### SLA (Service Level Agreement)
 
-### What is involved in right sizing the environment?
+- **Production**: Availability SLA provided.
+- **Non-Production**: Best-effort basis.
+- Maintenance windows are mutually agreed upon with the customer.
 
-A checklist will be completed at the start of the engagement to ensure initial capacity is suitable. Any increases in capacity are accommodated because the solution is a containerized approach that scales horizontally to manage additional load.
+#### What is the Availability SLA for Atturra's Cloud Platform for Boomi?  
+Atturra offers an availability SLA for production environments and non-production on a best-effort basis.
 
-## Time zone
+---
 
-### What time zone is configured on the Atturra's Cloud Platform for Boomi server clocks?
+## 🔐 Platform Security
 
-Server clocks by default are set to UTC as a standard. Users are encouraged to implement best practice design by converting time zones within their Boomi settings. 
+### 🛡️ Data in Transit
 
-Atturra's Cloud Platform for Boomi can change the time zone setting on a customer's Boomi instance upon request. 
+#### How is data in transit secured?
 
-## High Availability
+All incoming traffic to Atturra Cloud Platform (ACP) routes through **Cloudflare**, which serves as the exclusive ingress point. It enforces **TLS encryption**, **WAF protection**, **bot management**, and **DDoS mitigation** before traffic ever reaches ACP infrastructure.
 
-### Are Atturra's Cloud Platform for Boomi deployments Highly Available (HA)?
+- **TLS 1.2+** is enforced between client and Cloudflare.
+- Between **Cloudflare and Kubernetes ingress controllers**, **mTLS** is enabled to authenticate connections.
+- **Ingress Controllers** handle secure routing to application pods.
+- Traffic **within the Kubernetes cluster** is unencrypted by default (HTTP), but **TLS encryption within the cluster** can be enabled upon customer request.
 
-High Availability refers to the service being distributed across multiple physical infrastructure components so that no single point of failure may cause an outage of the overall service.  
-High Availability is therefore dependent on the underlying architecture of the service, which can differ within Atturra's Cloud Platform for Boomi depending on which platform, offering, etc. is being proposed.  
+#### How does Atturra's Cloud Platform for Boomi mitigate against DDoS attacks?  
+Protected by Cloudflare DDoS Protection.
 
-> Atom only environments cannot utilise High Availability at the execution level. 
->
-> Molecule environments can utilise High Availability and will require a minimum of two (2) nodes. 
+#### What are the options for throttling web service requests?  
+Customers can use Boomi’s API Management features for request limiting. 
 
-All other non-Boomi infrastructure is provided with high availability enabled where possible. 
+#### Are allow-lists available to limit incoming request sources?  
+Yes, allow-lists can be updated through the support process.
 
-## SLA (Service Level Agreement)
+#### Is mTLS supported?
 
-### What is the Availability SLA (Service Level Agreement) for Atturra's Cloud Platform for Boomi?
+Yes. ACP supports **mutual TLS** (mTLS) between Cloudflare and the Kubernetes ingress layer, ensuring only validated traffic reaches the platform.
 
-Notes:
-Atturra's Cloud Platform for Boomi only provides an availability SLA for production deployments.  
-For non-production (test) deployments, the Atturra's Cloud Platform for Boomi team works on a best-effort basis.
+---
 
-Mutually agreed maintenance windows are defined with the customer.  
-These are also excluded from the service availability calculation.
+### 🧱 Perimeter Security
 
-> All SLAs (service level agreements) are provided in the Managed Services pack based on tier chosen. 
+#### How is the perimeter protected?
 
-## Operating System 
+ACP utilizes **Cloudflare** for edge protection, including:
 
-### Which Operating System (OS) are used by Atturra's Cloud Platform for Boomi? 
+- **WAF (Web Application Firewall)** to block common web attacks (SQLi, XSS, etc.)
+- **DDoS mitigation** to absorb volumetric attacks
+- **Rate limiting** and **bot protection** to handle abusive behavior
+- **IP allowlisting** and **Geo-blocking** features
 
-The primary Operating System in use today across Atturra's Cloud Platform for Boomi virtual machines is Ubuntu. 
+All rules and policies are managed centrally and can be tailored for customer-specific needs.
 
-## Penetration Testing 
+---
 
-### Are Atturra's Cloud Platform for Boomi environments Penetration Tested? 
+### 🌐 IPSEC Tunnel and VPN Connectivity
 
-No, Atturra's Cloud Platform for Boomi does not perform any penetration testing on customer environments.  
-[Microsoft Cloud Penetration Testing Rules of Engagement ](https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement)
+#### Does ACP support IPSEC VPN connectivity?
 
-## Libraries 
+Yes. ACP supports **site-to-site VPN** via a **dedicated Azure VPN Gateway**, isolated per customer environment. This is ideal for hybrid connectivity or secure partner integration.
 
-### How do third party libraries get installed on the Managed Cloud? 
+##### Default VPN Gateway Configuration:
 
-Installing custom libraries is now a self-service feature, which customers can do by following the guidance at these links: 
+**IKE Phase 1**
+- Encryption: `GCMAES256`
+- Integrity/PRF: `SHA384`
+- DH Group: `ECP384`
 
-- [Custom Library components](http://help.boomi.com/atomsphere/GUID-5FCAB93C-22C7-48CF-AFE5-D6B00DA3FA70.html)
-- [Creating a Custom Library component](http://help.boomi.com/atomsphere/GUID-6237FC19-89F1-4BF5-949C-CA9AA0FAB93D.html)
-- [Custom library deployment considerations](http://help.boomi.com/atomsphere/GUID-BADDCD91-56DF-43C9-9D9A-92F800F3C12A.html)
-- [Account library management](http://help.boomi.com/atomsphere/GUID-C9DE8DD5-7882-47AD-A85E-CE1605D27033.html)
+**IKE Phase 2**
+- IPSec Encryption: `GCMAES256`
+- IPSec Integrity: `GCMAES256`
+- PFS Group: `ECP384`
 
-# Platform Security 
+**IPSec SA Lifetime**
+- Kilobytes: `0`
+- Seconds: `28800`
 
-## Denial of Service 
+**BGP**
+- Disabled by default
 
-### How does the Atturra's Cloud Platform for Boomi team mitigate against DDoS attacks? 
+#### Are changes to VPN configuration included within the support agreement?  
+Yes, though additional charges may apply for greater bandwidth or extra services.
 
-Atturra's Cloud Platform for Boomi Clouds hosted in Microsoft Azure are protected by Azure DDoS Protection.  
+#### Why does Atturra provide a /23 CIDR block of IP addresses?  
+To ensure no conflicts with local customer infrastructure.
 
-### What are the options for throttling web service requests against the Atturra's Cloud Platform for Boomi? 
+#### What controls are in place around VPN connectivity?  
+Network traffic is routed through VPN only for customer-provided CIDR ranges. Other traffic uses Public Internet via a NAT Gateway and dedicated Public IP.
 
-Customers are encouraged to use Boomi’s API Management features to enable request limiting. Atturra's Cloud Platform for Boomi does not have a limit to the number of incoming requests outside its DDoS protection. 
+---
 
-### Are allow-lists available to limit the incoming request sources? 
+### 🧊 Data at Rest
 
-Yes, allow-lists are available and can be updated via the existing support process. Once enabled all IP addresses outside the provided scope will be dropped. 
+#### How is customer data protected at rest?
 
-## Data Encryption 
+- All persistent volumes and storage accounts are encrypted at rest using **Azure-managed encryption keys**.
+- No customer data is stored outside of the designated region.
 
-### Is data encrypted in transit? 
+---
 
-All communication between customer and Boomi, and between Boomi, is encrypted in transit using TLS (Transport Layer Security) 1.2 or greater. 
+### 🔑 Authentication and Authorization
 
-There are several scenarios at play, let us consider each one individually: 
+#### Authentication for APIs/Web Services  
+Supports Basic Authentication, Client Certificates, JWT, OpenID Connect, and SAML 2.0, depending on the specific requirements.
 
-> Metadata/data transfers from Atturra's Cloud Platform for Boomi to the AtomSphere platform
+#### What security controls are in place around access to the environment?  
+Elevated access is managed with just-in-time (JIT) principles, ensuring minimal access to customer data and runtimes.
 
-Yes, data is always encrypted using TLS 
+---
 
-> Data transfers between Atturra's Cloud Platform for Boomi and customer endpoints (SaaS, on-prem, etc.):  
+### 🔑 Secret and Credential Management
 
-The customer is responsible for ensuring all communications to customer endpoints include encryption.  
-Boomi strongly suggest that all data flows are secured via either: 
+#### How are secrets and credentials handled?
 
-- Payload encryption (e.g. GPG) 
-- Communication protocol encryption (e.g. TLS, SSH, etc.) 
-- Network level encryption (e.g. IPSec) 
-- A combination of the above 
+ACP uses:
 
-For example: although a plain FTP connection can be configured in Boomi, it should be secured via an IPSec VPN tunnel  
+- **Octopus Deploy** to securely inject secrets into runtime environments. Secrets are **never logged**, stored in plaintext, or exposed in deployment output.
+- **Azure Key Vault** for centralized management of credentials, API tokens, and certificates.
+- **System-Assigned Managed Identities** are used for resource access within Azure, eliminating the need for embedded credentials.
 
-***Atturra's Cloud Platform for Boomi does not accept responsibility to ensure that the data flows to/from customer endpoints are secured.***
+---
 
-### Do Atturra's Cloud Platform for Boomi deployments encrypt data at rest? 
+### 🔍 Audit Logging and Monitoring
 
-Yes, and it is configured by default with AES 256 encryption. 
+#### Is logging in place?
 
-### Web Access/Application Firewall (WAF) 
+Yes. ACP maintains **multi-layered logging**, including:
 
-Atturra's Cloud Platform for Boomi utilizes Web Application Firewalls (WAF) on all inbound HTTPS connections from the public internet.  
+- **Cloudflare request logs**
+- **Ingress controller logs**
+- **Application and runtime logs**
+- **Boomi logs** for integration flows
 
-Outbound internet traffic is filtered through an Azure Firewall. 
+Logs are ingested into a central SIEM platform for monitoring and retention.
 
-## Authentication and Authorisation 
+---
 
-### Authentication for APIs/Web Services 
+### ✅ Certifications and Compliance
 
-Boomi provides various authentication capabilities including Basic Authentication, Client Certificates, Gateway/External Provider, JWT, OpenID Connect, and SAML 2.0. 
+#### What certifications does the platform meet?
 
-The choice of authentication depends on the specific requirements and may require an external IdP (Identity Provider) 
+- ACP is hosted on **Microsoft Azure**, which is compliant with:
+  - ISO 27001
+  - SOC 1, SOC 2, SOC 3
+  - PCI-DSS
+  - FedRAMP
 
-Atturra's Cloud Platform for Boomi does not provide any additional authentication measures beyond Boomi’s provided capabilities. 
+- The ACP platform itself is operated under:
+  - **ISO 27001** (Information Security)
 
-### What security controls are in place around access to the environment? 
+- **Boomi**, which powers the integration layer, maintains:
+  - **SOC 2 Type II**
+  - GDPR-compliant practices
 
-The Atturra Managed Services team is provided with a dashboard to monitor the infrastructure with only elevated access using just-in-time (JIT) principals. Access to customer data and runtimes is limited to an as-needed basis. 
+---
 
-# Disasters and Recovery 
+### 🔄 Disaster Recovery and Redundancy
 
-## Disaster Recovery 
+#### How resilient is ACP?
 
-### Does the Managed Cloud have a Disaster Recovery (DR) site/process? 
+- **All components** are deployed with **zonal redundancy** within the customer's selected Azure region.
+- **Automated backups** are retained based on customer-defined policies (default 14 days).
+- Infrastructure is **codified using Infrastructure-as-Code (IaC)** and can be restored into a clean region if required.
+- RTO and RPO can be tailored based on workload type.
 
-Disaster Recovery refers to the ability to failover service operations from a primary geographic location (region) to a secondary geographic location (region) in the event of a catastrophic failure. Catastrophic events, such as an overall outage of all datacentres within a region, are extremely rare in our current era.  
+#### Does the Managed Cloud have a Disaster Recovery (DR) site/process?  
+Yes, optional add-on for active/passive or active/active DR capabilities.
 
-As such, Atturra's Cloud Platform for Boomi can provide an active/passive DR capability as an optional add-on, solely for customers that consider DR as a must-have functionality. Atturra can work with clients to assist them reach a decision on DR. 
+#### What is the Recovery Point Objective (RPO) for Atturra's Cloud Platform for Boomi?  
+- **Production Integration Runtime**: 4 hours (actual <5min).
+- **Production API Gateway**: 24 hours.
 
-### What is the Recovery Point Objective (RPO) for Atturra's Cloud Platform for Boomi? 
+#### What is the Recovery Time Objective (RTO)?  
+If DR is included, RTO is 6 hours.
 
-The RPO varies depending on the service (e.g. Runtime vs API Gateway): 
+#### How often is the Managed Cloud backed up and what is backed up?  
+No constant backups as environments are ephemeral. Process reporting and execution history can be backed up upon request.
 
-- Production Integration Runtime: 4h (contractual commitment). Note: the solution leverages near-real time replication so actual RPO can usually be expected to be <5min. 
-- Production API Gateway: 24h 
+---
 
-### What is the Recovery Time Objective (RTO) for Atturra's Cloud Platform for Boomi? 
+### ⚙️ Platform Management and Patch Compliance
 
-If Disaster Recovery is in scope (optional add-on), the RTO is 6h for any given production deployment.  
+#### How is the platform patched?
 
-### How often is the Managed Cloud backed up and what is backed up? 
+- Patching is handled through **automated pipelines** that deploy base images with the latest security fixes.
+- Kubernetes nodes are upgraded on a rolling schedule, coordinated to limit downtime.
+- Containers follow a **hardened base image** strategy, and outdated images are deprecated proactively.
 
-As the environments are designed to be ephemeral there is no need to create constant backups of the data folders. Each environment can be rebuilt, and Boomi manages the transfer of processes to the new environments. 
+---
 
-If Process Reporting and execution history is required customers may request for backups to be created and will be priced accordingly. 
+## 🌐 Networking
+### 🌐 Vanity URLs
 
-# Networking 
+#### Does the Managed Cloud offering include registered web domains?  
+Yes, a default URL follows the format:
+https://{company-name}.{environment}.atturra.cloud
 
-## Private Network 
+---
 
-### What is used to set up Peering or VPN? 
+## 🛠️ Support
 
-For setting up Peering, Atturra's Cloud Platform for Boomi will use Azure’s IPSec v2 VPN to establish connectivity to your account.  
+### 🏷️ What level of support is included?  
+Atturra’s support team provides a target uptime of at least 99.9%.
 
-The team will engage with you on configuration details and to coordinate the connection. 
+### 🔧 Are there any requirements around outage windows for server restarts and patching?  
+Yes, planned outages will be communicated with the longest possible lead time, with patching occurring monthly during an agreed window.
 
-Customers will be asked to provide CIDR ranges of on-premises resources (e.g. 192.168.1.0/24) for traffic to be routed over the VPN. 
+---
 
-### Are changes to VPN configuration included within the support agreement? 
-
-Any VPN Configuration changes will be included in the Atturra's Cloud Platform for Boomi support service however, this may result in additional subscription charges if greater bandwidth and/or additional services are required. 
-
-### Why does Atturra's Cloud Platform for Boomi provide you with a /23 CIDR block of IP addresses for the cloud nodes and optionally a second /23 CIDR block of addresses reserved for the secondary/DR nodes? 
-
-Atturra's Cloud Platform for Boomi routing requires that each subscription has its own range of IP addresses. These ranges are provided to ensure that there are no conflicting resources between Atturra's Cloud Platform for Boomi and a customer's local infrastructure. 
-
-### What controls are in place around the VPN connectivity and potential ingress to the customer network? 
-
-Network traffic is only routed via the VPN connection when there is a request with the customer provided CIDR ranges. All other network traffic is routed to the public internet via Azure Firewall. 
-
-Customers are responsible for ensuring access to local resources is controlled and monitored beyond the VPN connection. 
-
-## Vanity URLS 
-
-### Does the Managed Cloud offering include registered web domains? 
-
-As a default, the Managed Cloud offering will include a single registered web domain per cloud. This will be for the web server.  
-
-This URL will conform to the standard https://{company-name}.{environment}.{region}.atturra-api.com 
-
-Where 
-
-> {company-name} is the customers company name as a short code. 
-
-> {environment} is the current Boomi environment as a short code. 
-
-> {region} is the selected Azure Region as a short code 
-
-e.g. https://yourcompany.prod.au01.atturra-api.com 
-
-Due to Azure Front Doors implementation, using a custom domain requires a specific sub-domain on the customers domain. Atturra's Cloud Platform for Boomi will provide a TXT record which must be added to the customers domain registrar. Atturra's Cloud Platform for Boomi will then utilise LetsEncrypt to ensure this URL has SSL/TLS enabled. 
-
-# Support 
-
-### What level of support is included? 
-
-Atturra's Cloud Platform for Boomi will be supported by Atturra’s support team with a target uptime of 99.9%.  
-
-### Are there any requirements around outage windows for server restarts and patching?  
-
-Yes, Atturra will provide the longest possible lead-time for any planned outages. Patching will be performed monthly during an agreed outage window. All efforts will be made to reduce downtime. 
-
-### What is the policy around vulnerability patching? 
-
-Vulnerability patching will be fully managed by Atturra in relation to all components of the Managed Service (cloud, system, OS etc.). 
-
-# Monitoring 
-
-### Is there any proactive monitoring of Atturra's Cloud Platform for Boomi platform in place where Boomi would take corrective action if they saw a performance degradation?  
-
-Atturra's Cloud Platform for Boomi actively monitors the infrastructure along with a set of Alerts that will directly message the support team.  
-
-Once alerted the support team will resolve without customer engagement.  
-
-Where the workloads are the determining factor for performance or stability concerns this will require customer engagement regarding the solutions running on the platform. 
-
-### Alerts (non-exhaustive list)  
-
-| Monitor | Levels | Status |
-| ------- | ------ | ------ |
-| High Disk Usage on Local File System | Below 10% for 5 mins | Critical |
-| Inode Usage on NFS File System | Below 10% for 5 mins | Critical |
-| The NFS on the cloud is unavailable | For 5 mins | Critical |
-| Atom Status not Running | For 15 mins | Critical |
-| High Memory Usage | 90% for 15 mins | Critical |
-| High CPU IO Wait | 95% for 15 mins | Critical |
-| Compute instance failing status checks | For 2 mins | Critical |
-
-### Can monitoring be setup so customers receive alerts (in addition to Atturra)? 
-
-Atturra have established processes for monitoring and maintaining services with a commitment to 99.9% uptime. If an issue occurs customers will be notified.  
-
-### What security monitoring is in place (e.g.: PAM (Privileged Access Management),EDR (Endpoint Detection and Response) (Endpoint Detection and Response))? 
-
-Azure Defender provides security for EDR and Azure PIM (Privileged Identity Management) for privileged identity management 
