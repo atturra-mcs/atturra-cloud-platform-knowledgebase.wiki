@@ -4,7 +4,7 @@
 
 Advanced Boomi Cloud Platform provides a **fully hosted and managed Boomi runtime** on **Azure Kubernetes Service (AKS)**. This architecture is optimized for **high availability, security, and observability**, ensuring **seamless integration and automation** with **real-time monitoring**.  
 
-![Architecture](https://github.com/user-attachments/assets/078a5621-e87b-4a6f-a16d-d596b7b3e5cb)
+![https://github.com/user-attachments/assets/81c71864-b6ee-4597-818c-100879357e5a](https://github.com/user-attachments/assets/81c71864-b6ee-4597-818c-100879357e5a)
 
 ---
 
@@ -14,7 +14,9 @@ Advanced Boomi Cloud Platform provides a **fully hosted and managed Boomi runtim
 - **Cloudflare** provides a **secure, encrypted connection** to Boomi via **mutual TLS (mTLS)** over port **443**.  
 - It protects **public internet traffic** while ensuring a **fast and secure gateway**.  
 
-### 🏢 **Azure Tenancy – Dedicated to the Client**  
+### 🏢 **Azure Tenancy – De
+<img width="1031" height="1296" alt="434188173-078a5621-e87b-4a6f-a16d-d596b7b3e5cb" src="https://github.com/user-attachments/assets/3fed8b11-887f-4233-9cdb-99983dd7aa11" />
+dicated to the Client**  
 - The entire **Boomi runtime** is hosted in a **dedicated Azure subscription**.  
 - This ensures **isolation, security, and compliance** for client workloads.  
 
