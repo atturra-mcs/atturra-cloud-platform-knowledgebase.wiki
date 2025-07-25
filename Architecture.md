@@ -14,9 +14,7 @@ Advanced Boomi Cloud Platform provides a **fully hosted and managed Boomi runtim
 - **Cloudflare** provides a **secure, encrypted connection** to Boomi via **mutual TLS (mTLS)** over port **443**.  
 - It protects **public internet traffic** while ensuring a **fast and secure gateway**.  
 
-### 🏢 **Azure Tenancy – De
-<img width="1031" height="1296" alt="434188173-078a5621-e87b-4a6f-a16d-d596b7b3e5cb" src="https://github.com/user-attachments/assets/3fed8b11-887f-4233-9cdb-99983dd7aa11" />
-dicated to the Client**  
+### 🏢 **Azure Tenancy – Dedicated to the Client**  
 - The entire **Boomi runtime** is hosted in a **dedicated Azure subscription**.  
 - This ensures **isolation, security, and compliance** for client workloads.  
 
