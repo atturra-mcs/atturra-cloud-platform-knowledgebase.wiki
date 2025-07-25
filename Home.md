@@ -9,7 +9,7 @@ Advanced Cloud Platform for Boomi offers a **fully hosted and managed Boomi Atom
 
 ---
 
-[<img src="https://github.com/user-attachments/assets/bd26c752-cd66-48ba-bbd6-200c57a4d58b">)](https://github.com/user-attachments/files/19234837/Boomi.ACP.Brochure.pdf)
+![https://github.com/user-attachments/assets/ddd35217-d141-4d64-9357-501c404d381a](https://github.com/user-attachments/assets/ddd35217-d141-4d64-9357-501c404d381a)
 
 ---
 
